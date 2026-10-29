@@ -29,7 +29,7 @@ GNU Unifont(SIL Open Font License 1.1)をベースに、LWJGL + stb_truetype環�
 ├── README.md
 ├── NeoFont.ttf                     成果物(ビルドの出力先)
 ├── license.txt                     OFL 1.1(成果物と一緒に配る)
-├── skill.md
+├── skills/                         作業の手順書(このファイル・星座風への変換)
 ├── source/                         元にする Unifont(本体・upper)
 ├── scripts/
 │   ├── 01_convert_to_truetype.py   CFF(.otf) -> TrueType(.ttf)変換

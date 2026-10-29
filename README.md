@@ -45,6 +45,8 @@ Author   : argonaute_nemo
 2. ダブルクリックしてインストールするか、ソフトのフォントの設定で指定する
 3. 配る時は `license.txt` を一緒に入れる
 
+約 10MB ある。ゲームに入れる時は、使う文字だけに絞ると軽くなる。
+
 ---
 
 ## ❱ アイコン【Icons】
@@ -69,13 +71,24 @@ Author   : argonaute_nemo
 
 ---
 
+## ❱ 更新履歴【ChangeLog】
+
+- **最新（v2.1）：** 元を Unifont 17.0.05 にして、絵文字を入れ直した。
+- **v1.1：** 絵文字を加えた。
+- **v1.0：** 最初の版。剣・盾・ハートのアイコンを加えた。
+- **元のフォントから変えた所：** [docs/modifications.md](docs/modifications.md)
+
+---
+
 ## ❱ 作り方【Build】
 
 ```bash
 bash scripts/build_all.sh source/unifont-17.0.05.otf NeoFont.ttf source/unifont_upper-17.0.05.otf 2.1
 ```
 
-Python の fontTools と gcc が要る。手順の詳細は [skill.md](skill.md)。
+Python の fontTools と gcc が要る。手順の詳細は [skills/neofont-builder.md](skills/neofont-builder.md)。
+
+文字を点と線で描く星座風の版も作れる。手順は [skills/pixelfont-constellation.md](skills/pixelfont-constellation.md)。
 
 ---
 
