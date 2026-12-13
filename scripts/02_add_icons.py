@@ -17,6 +17,7 @@ NeoFont.ttf に、ゲーム用のオリジナルアイコングリフをUnicode�
   U+E002  ハート・満タン (icon_heart_full)
   U+E003  ハート・半分   (icon_heart_half)
   U+E004  ハート・空     (icon_heart_empty)
+  U+E005〜U+E021  UI アイコン29種（ui_icons.py の並び順。ゲームの画面の13種＋汎用16種）
 
 新しいアイコンを追加する場合:
   1. ICONS辞書に "名前": (コードポイント, 16x16のASCIIアート) を追記
@@ -30,6 +31,9 @@ NeoFont.ttf に、ゲーム用のオリジナルアイコングリフをUnicode�
 """
 import sys
 from fontTools.ttLib import TTFont
+
+sys.path.insert(0, __import__('os').path.dirname(__import__('os').path.abspath(__file__)))
+from ui_icons import UI_ICONS, FIRST_CODEPOINT, to_grid16
 
 GRID_SIZE = 16
 UNIT_PER_PIXEL = 4
@@ -162,7 +166,8 @@ def get_icons():
         "icon_heart_full": (0xE002, heart_full_grid),
         "icon_heart_half": (0xE003, half_heart(heart_full_grid)),
         "icon_heart_empty": (0xE004, outline_heart(heart_full_grid)),
-        # 新しいアイコンはここに追記 (0xE005から)
+        # 0xE005 から：UI アイコン（絵は ui_icons.py。足す時は ui_icons.py の並びの末尾へ）
+        **{name: (FIRST_CODEPOINT + i, to_grid16(art)) for i, (name, art, _ja) in enumerate(UI_ICONS)},
     }
 
 
